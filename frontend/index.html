@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landslide Risk Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Full-screen boot loader -->
+  <div id="loading">
+    <div class="ring"></div>
+    <p class="ring-txt">CONNECTING TO SENSORS…</p>
+  </div>
+
+  <div class="page">
+
+    <!-- ── Header ───────────────────────────────────────── -->
+    <header class="fade-up">
+      <div class="hdr-icon">
+        <!-- mountain / alert icon -->
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 22 20 2 20"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div class="hdr-text">
+        <h1>Landslide Risk Monitor</h1>
+        <div class="sub">REAL-TIME IoT TERRAIN STABILITY</div>
+      </div>
+      <div class="live-badge">● LIVE</div>
+    </header>
+
+    <!-- ── Error banner ─────────────────────────────────── -->
+    <div id="err-banner" role="alert">
+      <span id="err-msg">Error</span>
+    </div>
+
+    <!-- ── Risk status card ─────────────────────────────── -->
+    <div id="risk-card" class="risk-card fade-up">
+      <div class="risk-label">TERRAIN RISK STATUS</div>
+      <span id="risk-icon" class="risk-icon">⏳</span>
+      <div id="risk-val" class="risk-val ske">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+    </div>
+
+    <!-- ── 3 Sensor cards ───────────────────────────────── -->
+    <div class="sensors">
+
+      <!-- Soil Moisture -->
+      <div class="sensor-card card-moisture fade-up">
+        <div class="s-icon">💧</div>
+        <div class="s-label">Soil Moisture</div>
+        <div id="moist-val" class="s-value ske">—</div>
+        <div class="s-unit">VOLUMETRIC (0 – 1)</div>
+        <div class="s-bar-wrap">
+          <div id="moist-bar" class="s-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Vibration -->
+      <div class="sensor-card card-vibration fade-up">
+        <div class="s-icon">📡</div>
+        <div class="s-label">Vibration</div>
+        <div id="vibr-val" class="s-value ske">—</div>
+        <div class="s-unit">SEISMIC AMPLITUDE</div>
+        <div class="s-bar-wrap">
+          <div id="vibr-bar" class="s-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Buzzer -->
+      <div class="sensor-card card-buzzer fade-up">
+        <div class="s-icon">🔔</div>
+        <div class="s-label">Buzzer Alert</div>
+        <div id="buzz-dot" class="buzzer-dot off"></div>
+        <div id="buzz-state" class="buzzer-state off">--</div>
+        <div id="buzz-sub"  class="buzzer-sub">STANDBY</div>
+      </div>
+
+    </div>
+
+    <!-- ── Control bar ───────────────────────────────────── -->
+    <div class="ctrl fade-up">
+      <div class="ts" id="timestamp">Last updated: <span>—</span></div>
+      <button id="btn-refresh" class="btn-refresh">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        Refresh
+      </button>
+    </div>
+
+  </div><!-- /page -->
+
+  <script src="script.js"></script>
+</body>
+</html>

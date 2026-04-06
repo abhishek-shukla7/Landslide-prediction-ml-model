@@ -1,0 +1,478 @@
+/* ══════════════════════════════════════════════════════════
+   Landslide Risk Monitor — style.css
+   3 IoT sensors: Moisture · Vibration · Buzzer
+   Aesthetic : Dark Geo-Tech Command Center
+   ══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap');
+
+/* ── Variables ──────────────────────────────────────────── */
+:root {
+  --void:          #05080d;
+  --panel:         #0a0f16;
+  --card:          #0f161f;
+  --card-hover:    #131c27;
+  --border:        #182433;
+  --border-lit:    #243650;
+
+  --safe:          #00e5a0;
+  --safe-glow:     rgba(0,229,160,.20);
+  --safe-dim:      rgba(0,229,160,.07);
+
+  --danger:        #ff3c3c;
+  --danger-glow:   rgba(255,60,60,.22);
+  --danger-dim:    rgba(255,60,60,.07);
+
+  --accent:        #3d8eff;
+  --accent-glow:   rgba(61,142,255,.14);
+
+  --moist-color:   #4fc3f7;
+  --vibr-color:    #ffb74d;
+  --buzz-on:       #ff5252;
+  --buzz-off:      #37474f;
+
+  --txt:           #cfe0f0;
+  --txt-dim:       #6a8aaa;
+  --txt-mono:      #4a8fc0;
+
+  --ff-head:  'Rajdhani',      sans-serif;
+  --ff-mono:  'Share Tech Mono', monospace;
+  --ff-body:  'Exo 2',         sans-serif;
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--void);
+  color: var(--txt);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Grid topo background */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(61,142,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61,142,255,.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Radial atmosphere */
+body::after {
+  content: '';
+  position: fixed;
+  top: -15%; left: 50%; transform: translateX(-50%);
+  width: 90vw; height: 55vh;
+  background: radial-gradient(ellipse, rgba(61,142,255,.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Wrapper ─────────────────────────────────────────────── */
+.page {
+  position: relative; z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes blink    { 0%,100%{opacity:1} 50%{opacity:.3} }
+@keyframes float    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+@keyframes dangerPulse {
+  0%,100% { text-shadow: 0 0 18px rgba(255,60,60,.45); }
+  50%     { text-shadow: 0 0 55px rgba(255,60,60,.9), 0 0 90px rgba(255,60,60,.3); }
+}
+@keyframes buzzRing {
+  0%   { box-shadow: 0 0 0 0   rgba(255,82,82,.7); }
+  70%  { box-shadow: 0 0 0 14px rgba(255,82,82,0); }
+  100% { box-shadow: 0 0 0 0   rgba(255,82,82,0); }
+}
+
+.fade-up { animation: fadeUp .55s ease both; }
+.fade-up:nth-child(2) { animation-delay:.08s; }
+.fade-up:nth-child(3) { animation-delay:.16s; }
+.fade-up:nth-child(4) { animation-delay:.24s; }
+.fade-up:nth-child(5) { animation-delay:.32s; }
+
+/* ── Header ─────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 40px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hdr-icon {
+  width: 50px; height: 50px;
+  border: 1.5px solid var(--border-lit);
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--card);
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.hdr-text h1 {
+  font-family: var(--ff-head);
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.hdr-text .sub {
+  font-family: var(--ff-mono);
+  font-size: .68rem;
+  color: var(--txt-mono);
+  letter-spacing: .15em;
+  margin-top: 4px;
+}
+
+.live-badge {
+  margin-left: auto;
+  font-family: var(--ff-mono);
+  font-size: .62rem;
+  letter-spacing: .14em;
+  color: var(--safe);
+  border: 1px solid rgba(0,229,160,.3);
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--safe-dim);
+  white-space: nowrap;
+  animation: blink 2.5s ease-in-out infinite;
+}
+
+/* ── Error banner ───────────────────────────────────────── */
+#err-banner {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,60,60,.08);
+  border: 1px solid rgba(255,60,60,.28);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-family: var(--ff-mono);
+  font-size: .72rem;
+  color: var(--danger);
+  letter-spacing: .06em;
+}
+#err-banner.show { display: flex; }
+
+/* ── Risk card ──────────────────────────────────────────── */
+.risk-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 38px 28px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .5s, box-shadow .5s;
+}
+
+/* top glow overlay */
+.risk-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% -10%, var(--_glow, transparent) 0%, transparent 65%);
+  pointer-events: none;
+  transition: background .5s;
+}
+
+.risk-card.s-safe  { --_glow: var(--safe-glow);   border-color:rgba(0,229,160,.22);  box-shadow:0 0 44px rgba(0,229,160,.06);  }
+.risk-card.s-risk  { --_glow: var(--danger-glow);  border-color:rgba(255,60,60,.28);  box-shadow:0 0 44px rgba(255,60,60,.08); }
+
+/* corner bracket */
+.risk-card::after {
+  content: '';
+  position: absolute; top:12px; right:12px;
+  width:26px; height:26px;
+  border-top:1.5px solid var(--border-lit);
+  border-right:1.5px solid var(--border-lit);
+  border-radius:0 4px 0 0;
+}
+
+.risk-label {
+  font-family: var(--ff-mono);
+  font-size: .68rem;
+  letter-spacing: .22em;
+  color: var(--txt-dim);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.risk-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.risk-val {
+  font-family: var(--ff-head);
+  font-size: clamp(2.6rem, 9vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1;
+  transition: color .5s, text-shadow .5s;
+}
+
+.risk-val.safe {
+  color: var(--safe);
+  text-shadow: 0 0 28px rgba(0,229,160,.5);
+}
+.risk-val.risk {
+  color: var(--danger);
+  animation: dangerPulse 1.8s ease-in-out infinite;
+}
+
+/* ── 3-column sensor grid ───────────────────────────────── */
+.sensors {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 600px) {
+  .sensors { grid-template-columns: 1fr; }
+}
+
+/* ── Base sensor card ───────────────────────────────────── */
+.sensor-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 18px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+
+.sensor-card:hover {
+  border-color: var(--border-lit);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.3);
+}
+
+/* bottom accent line */
+.sensor-card::after {
+  content: '';
+  position: absolute;
+  bottom:0; left:0; right:0;
+  height: 2px;
+  border-radius: 0 0 14px 14px;
+}
+
+.card-moisture::after  { background: linear-gradient(90deg,transparent,var(--moist-color),transparent); }
+.card-vibration::after { background: linear-gradient(90deg,transparent,var(--vibr-color),transparent);  }
+.card-buzzer::after    { background: linear-gradient(90deg,transparent,var(--buzz-on),transparent);     }
+
+/* sensor icon bubble */
+.s-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.card-moisture  .s-icon { background:rgba(79,195,247,.1);  }
+.card-vibration .s-icon { background:rgba(255,183,77,.1);  }
+.card-buzzer    .s-icon { background:rgba(255,82,82,.1);   }
+
+.s-label {
+  font-family: var(--ff-mono);
+  font-size: .62rem;
+  letter-spacing: .18em;
+  color: var(--txt-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.s-value {
+  font-family: var(--ff-head);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card-moisture  .s-value { color: var(--moist-color); }
+.card-vibration .s-value { color: var(--vibr-color);  }
+
+.s-unit {
+  font-family: var(--ff-mono);
+  font-size: .62rem;
+  color: var(--txt-dim);
+  margin-top: 6px;
+}
+
+/* bar indicator (moisture & vibration) */
+.s-bar-wrap {
+  margin-top: 14px;
+  height: 3px;
+  background: rgba(255,255,255,.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.s-bar {
+  height: 100%;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 1s cubic-bezier(.25,1,.5,1);
+}
+
+.card-moisture  .s-bar { background: var(--moist-color); }
+.card-vibration .s-bar { background: var(--vibr-color);  }
+
+/* ── Buzzer card specifics ──────────────────────────────── */
+.buzzer-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  margin: 10px auto 6px;
+  transition: background .4s, box-shadow .4s;
+}
+
+.buzzer-dot.on {
+  background: var(--buzz-on);
+  box-shadow: 0 0 0 0 rgba(255,82,82,.7);
+  animation: buzzRing 1.2s ease-out infinite;
+}
+
+.buzzer-dot.off {
+  background: var(--buzz-off);
+  box-shadow: none;
+}
+
+.buzzer-state {
+  font-family: var(--ff-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  transition: color .4s;
+  text-align: center;
+}
+
+.buzzer-state.on  { color: var(--buzz-on);  }
+.buzzer-state.off { color: var(--buzz-off); }
+
+.buzzer-sub {
+  font-family: var(--ff-mono);
+  font-size: .6rem;
+  color: var(--txt-dim);
+  letter-spacing: .12em;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ── Control bar ────────────────────────────────────────── */
+.ctrl {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ts {
+  font-family: var(--ff-mono);
+  font-size: .67rem;
+  color: var(--txt-dim);
+  letter-spacing: .1em;
+}
+
+.ts span { color: var(--txt-mono); }
+
+.btn-refresh {
+  font-family: var(--ff-head);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--void);
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  padding: 9px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+
+.btn-refresh:hover:not(:disabled) {
+  background: #5fa8ff;
+  box-shadow: 0 0 20px rgba(61,142,255,.38);
+  transform: translateY(-1px);
+}
+
+.btn-refresh:active:not(:disabled) { transform: none; }
+.btn-refresh:disabled { opacity:.45; cursor:not-allowed; }
+.btn-refresh.spinning svg { animation: spin .65s linear infinite; }
+
+/* ── Loading overlay ────────────────────────────────────── */
+#loading {
+  position: fixed; inset: 0;
+  background: var(--void);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 200;
+  transition: opacity .5s, visibility .5s;
+}
+
+#loading.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+
+.ring {
+  width: 52px; height: 52px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .75s linear infinite;
+}
+
+.ring-txt {
+  font-family: var(--ff-mono);
+  font-size: .72rem;
+  letter-spacing: .2em;
+  color: var(--txt-mono);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+/* ── Skeleton shimmer ───────────────────────────────────── */
+.ske {
+  background: linear-gradient(90deg, var(--card) 25%, var(--card-hover) 50%, var(--card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 4px;
+  color: transparent !important;
+  user-select: none;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position:-200% 0; }
+}
